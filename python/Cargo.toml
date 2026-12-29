@@ -1,0 +1,33 @@
+[package]
+name = "xwasser-python"
+version.workspace = true
+edition = "2024"
+rust-version = "1.85"
+description = "Python bindings of xwasser"
+repository = "https://github.com/hupe1980/xwasser"
+license = "MIT OR Apache-2.0"
+# PyPI uses the Python README.
+readme = "README.md"
+publish = false
+include = ["/src", "/xwasser/*.py", "/xwasser/*.pyi", "/xwasser/py.typed", "/tests/*.py", "/licenses", "/pyproject.toml", "/README.md"]
+
+[lib]
+name = "xwasser_python"
+crate-type = ["cdylib"]
+# Its tests are in Python, against the built package.
+test = false
+doctest = false
+
+[dependencies]
+# abi3: one wheel per platform for every CPython from 3.11.
+pyo3 = { version = "0.30", features = ["abi3-py311"] }
+xwasser = { path = ".." }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"

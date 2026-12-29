@@ -1,30 +1,68 @@
 [build-system]
-requires = ["hatchling>=1.27,<2"]
-build-backend = "hatchling.build"
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
 
 [project]
 name = "xwasser"
-version = "0.0.1"
+dynamic = ["version", "readme"]
 description = "XWasser for Python: German drinking-water test reports for the health office, read, written and checked"
-readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT OR Apache-2.0"
-license-files = ["LICENSE-*"]
+# Copies of the repository's files; `just python` checks that they are the same.
+license-files = ["licenses/*"]
 keywords = ["xwasser", "drinking-water", "trinkwasser", "xoev", "shapth"]
 classifiers = [
-    "Development Status :: 1 - Planning",
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
     "Intended Audience :: Developers",
-    "Natural Language :: English",
+    "Natural Language :: German",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
     "Topic :: Text Processing :: Markup :: XML",
     "Typing :: Typed",
 ]
-dependencies = []
+
+[project.scripts]
+xwasser = "xwasser.__main__:run"
 
 [project.urls]
+Homepage = "https://hupe1980.github.io/xwasser/"
+Documentation = "https://hupe1980.github.io/xwasser/docs/python/"
 Repository = "https://github.com/hupe1980/xwasser"
 Changelog = "https://github.com/hupe1980/xwasser/blob/main/CHANGELOG.md"
+Issues = "https://github.com/hupe1980/xwasser/issues"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/xwasser"]
+[tool.maturin]
+module-name = "xwasser._native"
+features = ["pyo3/extension-module"]
+locked = true
+# What was built here must never reach a wheel or the source archive.
+exclude = ["**/dist/**", "**/*.whl", "**/*.tar.gz", "**/__pycache__/**", "**/*.pyc", "**/*.so", "**/*.pyd", "**/*.dylib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "RUF"]
+# German texts have characters that look like others.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+
+[dependency-groups]
+dev = ["maturin>=1.16,<2", "mypy>=1.18", "pytest>=8.4", "ruff>=0.13"]
+
+[tool.uv]
+# Build again when the Rust sources change, not only this file.
+cache-keys = [{ file = "pyproject.toml" }, { file = "Cargo.toml" }, { file = "src/**/*.rs" }, { file = "../Cargo.toml" }, { file = "../src/**/*.rs" }]

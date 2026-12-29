@@ -1,0 +1,22 @@
+[package]
+name = "xwasser-web"
+version.workspace = true
+edition = "2024"
+rust-version = "1.85"
+description = "xwasser for the page that checks reports in the browser"
+repository = "https://github.com/hupe1980/xwasser"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+doctest = false
+
+[dependencies]
+xwasser = { path = ".." }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"

@@ -16,6 +16,7 @@
 
 # The built documentation site.
 /site/public/
+/site/static/xwasser.wasm
 
 # Python caches and builds
 __pycache__/
@@ -26,3 +27,12 @@ __pycache__/
 .venv/
 /python/dist/
 /python/target/
+
+# What the fuzzer makes.
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+
+# The compiled module of an editable Python build.
+*.so
+*.pyd

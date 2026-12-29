@@ -2,7 +2,7 @@
 
 xwasser reads files from other organisations, and people rely on what it says about drinking water.
 A panic, an unbounded allocation, a silently wrong value or a missed limit is a bug; please report
-one privately.
+one privately. The [threat model](THREAT_MODEL.md) says what it defends against and which test shows it.
 
 ## Reporting
 

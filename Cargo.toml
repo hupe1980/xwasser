@@ -1,19 +1,53 @@
+[workspace]
+members = ["python", "web"]
+exclude = ["fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+
 [package]
 name = "xwasser"
-version = "0.0.1"
+version.workspace = true
 edition = "2024"
 rust-version = "1.85"
 description = "XWasser for Rust: German drinking-water test reports for the health office, read, written and checked"
+homepage = "https://hupe1980.github.io/xwasser/"
 documentation = "https://docs.rs/xwasser"
 repository = "https://github.com/hupe1980/xwasser"
 readme = "README.md"
 license = "MIT OR Apache-2.0"
 keywords = ["xwasser", "drinking-water", "trinkwasser", "xoev", "shapth"]
 categories = ["encoding", "parser-implementations"]
-include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+include = ["/src", "/tests", "/benches", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 
 [dependencies]
+roxmltree = "0.21"
+
+[[bench]]
+name = "check"
+harness = false
 
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+indexing_slicing = "warn"
+
+# Some tests read inputs of many megabytes and watch the time. Overflow checks stay on.
+[profile.test]
+opt-level = 1
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+# For the page that checks reports: small, because it is loaded each time.
+[profile.web]
+inherits = "release"
+opt-level = "s"
+panic = "abort"
+strip = true

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block head %}
+{#- Only this site, and no form can send anything: a report must not leave the computer. -#}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<script type="module" src="{{ get_url(path='pruefen.js', trailing_slash=false) }}"></script>
+{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": {{ page.title | json_encode | safe }},
+  "description": {{ page.description | json_encode | safe }},
+  "url": {{ page.permalink | json_encode | safe }},
+  "inLanguage": "de",
+  "applicationCategory": "BusinessApplication",
+  "browserRequirements": "JavaScript, WebAssembly",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+{% set faq = page.extra.faq %}
+{% include "faq.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="wrap check">
+  <h1>{{ page.title }}</h1>
+  <p class="lede">{{ page.description }}</p>
+  <label class="drop" id="box" hidden>
+    <strong>Prüfberichte auswählen</strong>
+    <span>oder die XML-Dateien hierher ziehen</span>
+    <input id="files" type="file" accept=".xml,text/xml,application/xml" multiple>
+  </label>
+  <p id="status" role="status">Die Prüfung wird geladen. Sie braucht JavaScript. Erscheint hier nichts, geht immer der Befehl unten.</p>
+  <div id="output"></div>
+  {{ page.content | safe }}
+  {% for item in page.extra.faq %}
+  <h2>{{ item.question }}</h2>
+  <p>{{ item.answer }} <a href="{{ get_url(path='@/' ~ item.link) }}">{{ item.link_text }}</a></p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block structured_data %}
+{{ super() }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "xwasser",
+  "description": {{ config.description | json_encode | safe }},
+  "url": {{ config.base_url | json_encode | safe }},
+  "image": {{ get_url(path='og.png', trailing_slash=false) | json_encode | safe }},
+  "downloadUrl": "https://pypi.org/project/xwasser/",
+  "sameAs": [{{ config.extra.repository | json_encode | safe }}, {{ config.extra.crates_io | json_encode | safe }}, "https://pypi.org/project/xwasser/"],
+  "inLanguage": ["de", "en"],
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Linux, macOS, Windows, web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ config.title | json_encode | safe }},
+  "url": {{ config.base_url | json_encode | safe }},
+  "description": {{ config.description | json_encode | safe }},
+  "inLanguage": "en"
+}
+</script>
+{% set faq = section.extra.faq %}
+{% include "faq.html" %}
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">XWasser · SHAPTH · TrinkwV</p>
+    <h1>Know what is wrong with a drinking-water test report before you send it.</h1>
+    <p class="hero-lede">
+      <code>xwasser</code> compares every result with the limits of the German drinking water ordinance, finds what the
+      platform SHAPTH would reject, and says what it could not check.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ get_url(path='@/pruefen.md') }}" lang="de">Prüfbericht im Browser prüfen</a>
+      <a class="btn" href="{{ get_url(path='@/docs/getting-started.md') }}">Get started</a>
+    </div>
+
+    <p class="install"><code>uvx xwasser check bericht.xml</code> <code>pip install xwasser</code> <code>cargo add xwasser</code></p>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="start-heading">
+  <h2 id="start-heading">Where to start</h2>
+  <ul class="guide-grid">
+    <li lang="de"><a href="{{ get_url(path='@/pruefen.md') }}">
+      <strong>Wasserversorger und Gesundheitsämter</strong>
+      <span>Bericht auswählen und sehen, was zu tun ist. Ohne Installation, und die Datei bleibt auf Ihrem Rechner.</span>
+    </a></li>
+    <li><a href="{{ get_url(path='@/docs/writing.md') }}">
+      <strong>Makers of laboratory software</strong>
+      <span>Write reports from plain records, and find in your own tests what SHAPTH would reject.</span>
+    </a></li>
+    <li><a href="{{ get_url(path='@/docs/background.md') }}">
+      <strong>New to XWasser?</strong>
+      <span>What the standard and the platform are, who has to send reports, and since when in which state.</span>
+    </a></li>
+  </ul>
+</section>
+
+<section class="wrap" aria-labelledby="sample-heading">
+  <h2 id="sample-heading">From finding to correction</h2>
+  <div class="sample-grid">
+    <div>
+      <h3>Every fault at once, with its place</h3>
+      <pre lang="de" tabindex="0"><code>$ uvx xwasser check bericht.xml
+<b class="word duty">HANDELN</b>    Blei: 0,012 mg/l, zulässig ist höchstens
+           0,010 mg/l. Der Betreiber muss das
+           unverzüglich dem Gesundheitsamt anzeigen …
+<b class="word may-reject">ABLEHNBAR</b>  parameterauffaelligkeit fehlt. …</code></pre>
+    </div>
+    <div>
+      <h3>Its path is where to correct it</h3>
+      {{ section.content | safe }}
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="features-heading">
+  <h2 id="features-heading">What you can rely on</h2>
+  <ul class="feature-grid">
+    <li>
+      <h3>Not checked is never "fine"</h3>
+      <p>Each result has a verdict. If the unit, the kind of water or the day is missing, or "below 0.02"
+      proves nothing for a limit of 0.01, it says so and why.</p>
+    </li>
+    <li>
+      <h3>Sources, not opinions</h3>
+      <p>Every finding names the annex, the paragraph or the rule behind it. The limits change with the day of the
+      sample, up to 2036.</p>
+    </li>
+    <li>
+      <h3>Nothing lost</h3>
+      <p>What you do not change is written back byte for byte. <code>0.0100</code> stays <code>0.0100</code>.</p>
+    </li>
+    <li>
+      <h3>The same verdict as the schema</h3>
+      <p>The structure check is compared with the official schemas on more than 25,000 altered reports.</p>
+    </li>
+    <li>
+      <h3>Discreet</h3>
+      <p>Errors and findings do not repeat texts of a report. No network, and files from strangers cannot
+      load other files.</p>
+    </li>
+    <li>
+      <h3>Fast</h3>
+      <p>A report with 50 results is read and checked in well under a millisecond.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap faq" aria-labelledby="faq-heading">
+  <h2 id="faq-heading">Frequently asked</h2>
+  {% for item in section.extra.faq %}
+  <details>
+    <summary>{{ item.question }}</summary>
+    <p>{{ item.answer | safe }}
+    <a href="{{ get_url(path='@/' ~ item.link) }}">See {{ item.link_text }}</a>.</p>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}

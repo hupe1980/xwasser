@@ -1,0 +1,68 @@
+name: Site
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'web/**', 'src/**', 'Cargo.*', '.github/workflows/site.yml']
+  pull_request:
+    paths: ['site/**', 'web/**', 'src/**', 'Cargo.*', '.github/workflows/site.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  ZOLA_VERSION: 0.23.4
+  ZOLA_SHA256: 54d1a347781b2f32330914fcc02def81c7e3ddb6111b36d1cc89c06557aed1de
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Zola
+        run: |
+          file=zola-v$ZOLA_VERSION-x86_64-unknown-linux-gnu.tar.gz
+          curl -sSfL -o "$RUNNER_TEMP/$file" "https://github.com/getzola/zola/releases/download/v$ZOLA_VERSION/$file"
+          echo "$ZOLA_SHA256  $RUNNER_TEMP/$file" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/bin"
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP/bin" zola
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - run: rustup target add wasm32-unknown-unknown
+      - name: Build the module for the page that checks reports
+        run: |
+          cargo build --locked -p xwasser-web --profile web --target wasm32-unknown-unknown
+          cp target/wasm32-unknown-unknown/web/xwasser_web.wasm site/static/xwasser.wasm
+      # Links to other sites are not checked: their outage is not our fault.
+      - run: zola check --skip-external-links
+        working-directory: site
+      - run: zola build
+        working-directory: site
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site/public
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

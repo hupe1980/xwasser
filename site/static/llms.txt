@@ -1,0 +1,23 @@
+# xwasser
+
+> Open-source library and command that reads, checks and writes XWasser test reports. XWasser is the German public-sector
+> (XÖV) standard for drinking-water test reports; laboratories and water suppliers send them to the health office through
+> the platform SHAPTH. For browsers, the command line, Python and Rust. Licence: MIT or Apache-2.0.
+
+The check compares each result with the limits of the drinking water ordinance (TrinkwV, annexes 1 to 3), finds what
+SHAPTH would reject, and names what it could not check. Nothing is sent anywhere. Command: `uvx xwasser check bericht.xml`.
+
+## Use
+
+- [Check a report in the browser](https://hupe1980.github.io/xwasser/pruefen/): in German, nothing to install, the file stays on the computer
+- [Getting started](https://hupe1980.github.io/xwasser/docs/getting-started/): command, options, exit codes
+- [Python](https://hupe1980.github.io/xwasser/docs/python/): read, check, correct and save
+- [Writing reports](https://hupe1980.github.io/xwasser/docs/writing/): a complete new report as an example
+- [Rust](https://hupe1980.github.io/xwasser/docs/rust/): the crate; API at https://docs.rs/xwasser
+
+## Know
+
+- [XWasser and SHAPTH](https://hupe1980.github.io/xwasser/docs/background/): duties, dates for each German state, structure of a report, terms
+- [What is checked](https://hupe1980.github.io/xwasser/docs/checks/): verdicts, limits, rules, and what the check cannot see
+- [Findings](https://hupe1980.github.io/xwasser/docs/findings/): every finding code
+- [Prüfbericht prüfen](https://hupe1980.github.io/xwasser/docs/pruefen/): guide in German

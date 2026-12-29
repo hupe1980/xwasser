@@ -1,0 +1,32 @@
+# Zola configuration — https://www.getzola.org/documentation/getting-started/configuration/
+#
+# Where the site is served: canonical links, previews and the sitemap come from it.
+base_url = "https://hupe1980.github.io/xwasser"
+
+title = "xwasser"
+description = "Reads, checks and writes XWasser drinking-water test reports: limits of the TrinkwV, structure and SHAPTH rules. In the browser, on the command line, in Python and Rust."
+default_language = "en"
+author = "hupe1980"
+
+compile_sass = true
+
+# Internal `@/` links are resolved and validated at build time, so a renamed
+# guide fails the build instead of shipping a dead link.
+[markdown]
+smart_punctuation = false
+render_emoji = false
+bottom_footnotes = true
+insert_anchor_links = "heading"
+
+[markdown.highlighting]
+# Both palettes inline: code follows the reader's colour scheme without JavaScript.
+style = "inline"
+light_theme = "github-light"
+dark_theme = "github-dark"
+add_color_scheme = true
+error_on_missing_language = false
+
+[extra]
+repository = "https://github.com/hupe1980/xwasser"
+crates_io = "https://crates.io/crates/xwasser"
+docs_rs = "https://docs.rs/xwasser"
