@@ -145,7 +145,8 @@ def test_control_characters_do_not_reach_the_terminal(
     main(["check", str(file), "\x1b[31mfehlt\u202e.xml"])
     captured = capsys.readouterr()
     shown = captured.out + captured.err
-    assert " [31mfehlt .xml: Die Datei gibt es nicht." in shown
+    # Windows does not allow such a name at all, and says that instead of "not found".
+    assert " [31mfehlt .xml: Die Datei " in shown
     assert not any(c in shown for c in "\x1b\u009b\u202e")
     assert printable("a\x1b[31m\nb") == "a [31m b"
 
