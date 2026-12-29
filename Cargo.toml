@@ -1,0 +1,19 @@
+[package]
+name = "xwasser"
+version = "0.0.1"
+edition = "2024"
+rust-version = "1.85"
+description = "XWasser for Rust: German drinking-water test reports for the health office, read, written and checked"
+documentation = "https://docs.rs/xwasser"
+repository = "https://github.com/hupe1980/xwasser"
+readme = "README.md"
+license = "MIT OR Apache-2.0"
+keywords = ["xwasser", "drinking-water", "trinkwasser", "xoev", "shapth"]
+categories = ["encoding", "parser-implementations"]
+include = ["/src", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
